@@ -494,6 +494,27 @@
     .ai-eye{position:absolute;top:12px;width:4px;height:5px;border-radius:50%;background:#111;transition:transform .12s}
     .ai-eye.l{left:7px}.ai-eye.r{right:7px}
     .ai-suit{position:absolute;left:5px;right:5px;bottom:-7px;height:9px;background:#101725;clip-path:polygon(0 100%,22% 0,50% 55%,78% 0,100% 100%)}
+
+    /* Mobile header/character/WhatsApp overlap fix 2026-12-21 */
+    .ai-char{overflow:hidden;flex:0 0 auto;position:relative}
+    .ai-head:before{inset:-2px 2px 16px}
+    .ai-suit{bottom:-4px}
+    @media (max-width:639px){
+      .site-header{top:8px;margin-top:8px;border-radius:16px}
+      .header-inner{min-height:56px;padding:7px 9px;gap:7px}
+      .brand{gap:7px;min-width:0}
+      .brand-name{font-size:.72rem;letter-spacing:.06em;white-space:nowrap}
+      .ai-char{width:36px;height:36px;border-radius:11px}
+      .ai-head{width:22px;height:22px}
+      .ai-eye{top:10px}.ai-eye.l{left:6px}.ai-eye.r{right:6px}
+      .header-actions{gap:6px;flex:0 0 auto}
+      .icon-btn{width:36px;height:36px;border-radius:11px;font-size:.82rem}
+      .wa-float{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0;justify-content:center}
+      .wa-float span{display:none}
+      .wa-float svg{width:27px;height:27px}
+      .back-top{bottom:76px;inset-inline-end:17px;width:42px;height:42px}
+      body{padding-bottom:72px}
+    }
 </style>
 </head>
 
