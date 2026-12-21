@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Eissa Abdalmwla | Founder of EBX and Builder of EBRANO</title>
-  <meta name="description" content="Official profile of Eissa Abdalmwla, founder of EBX and builder of EBRANO: digital products, AI platforms and API tools from Egypt.">
+  <title>Eissa Abdalmwla | Founder of EBX and Builder of Digital Products</title>
+  <meta name="description" content="Official profile of Eissa Abdalmwla, founder of EBX and builder of digital products: digital products, AI platforms and API tools from Egypt.">
   <meta name="theme-color" content="#080B12">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://ebx-software.github.io/eissa-abdalmwla/en/">
@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="en" href="https://ebx-software.github.io/eissa-abdalmwla/en/">
   <link rel="alternate" hreflang="x-default" href="https://ebx-software.github.io/eissa-abdalmwla/">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Eissa Abdalmwla | Founder of EBX and Builder of EBRANO">
+  <meta property="og:title" content="Eissa Abdalmwla | Founder of EBX and Builder of Digital Products">
   <meta property="og:description" content="Official profile of Eissa Abdalmwla and his digital projects within the EBX ecosystem.">
   <meta property="og:url" content="https://ebx-software.github.io/eissa-abdalmwla/en/">
   <meta property="og:locale" content="en_US">
@@ -46,7 +46,7 @@
         "alternateName":["Eissa Abdalmwla","عيسى عبد المولى"],
         "url":"https://ebx-software.github.io/eissa-abdalmwla/",
         "jobTitle":"Founder of EBX",
-        "description":"مؤسس EBX وباني منصة EBRANO الاجتماعية، وطالب نظم معلومات الأعمال في رأس البر، مصر.",
+        "description":"مؤسس EBX وباني منتجات رقمية ومنصات ذكاء اصطناعي، وطالب نظم معلومات الأعمال في رأس البر، مصر.",
         "homeLocation":{"@type":"Place","name":"Damietta Governorate, Egypt"},
         "alumniOf":{"@type":"EducationalOrganization","name":"Higher Institute for Computer & Information Systems, Ras El Bar"},
         "knowsAbout":["Artificial Intelligence","Social Platforms","Digital Services","API Platforms","Institute Management Systems"],
@@ -310,6 +310,7 @@
       border:1px solid var(--border); position:relative; overflow:hidden;
       transition:transform var(--ease),border-color var(--ease),box-shadow var(--ease);
     }
+    .project-card[hidden] { display:none !important; }
     .project-card::before { content:""; position:absolute; top:0; inset-inline:18px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
     .project-card:hover { transform:translateY(-5px); border-color:rgba(214,181,109,.55); box-shadow:var(--shadow); }
     .project-top { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; }
@@ -574,7 +575,7 @@
           <div>
             <span class="eyebrow" data-i18n="heroEyebrow">الملف الرسمي • OFFICIAL PROFILE</span>
             <h1 id="heroTitle"><span data-i18n="heroName">عيسى عبد المولى</span></h1>
-            <p class="hero-role" data-i18n="heroRole">مؤسس EBX وباني منصة EBRANO الاجتماعية</p>
+            <p class="hero-role" data-i18n="heroRole">مؤسس EBX وباني منتجات رقمية ومنصات ذكاء اصطناعي</p>
             <p class="hero-copy" data-i18n="heroLead">أبني منتجات رقمية ومنصات اجتماعية وحلول ذكاء اصطناعي، وأعمل على تطوير خدمات رقمية للأعمال المحلية ضمن منظومة EBX.</p>
             <p class="muted" data-i18n="heroBio">طالب نظم معلومات الأعمال (BIS) بالمعهد العالي للحاسب ونظم المعلومات برأس البر، محافظة دمياط، مصر. يتدرب في مركز Creativa، وتقدم لهاكاثون.</p>
             <div class="hero-actions">
@@ -603,7 +604,7 @@
       <div class="about-grid">
         <article class="content-panel reveal">
           <h3 data-i18n="aboutCardTitle">بناء منتجات رقمية ضمن EBX</h3>
-          <p data-i18n="aboutText">مؤسس EBX وباني منصة EBRANO الاجتماعية. تشمل المشاريع المنشورة EBX DIGITAL وEBRANO وEBRANO Next، إلى جانب نسخة EBX FAHM التجريبية ومشروعات الذكاء الاصطناعي وواجهات API قيد التطوير أو الاختبار.</p>
+          <p data-i18n="aboutText">مؤسس EBX وباني منتجات رقمية ومنصات ذكاء اصطناعي. تشمل المشاريع المنشورة EBX DIGITAL وEBRANO وEBRANO Next، إلى جانب نسخة EBX FAHM التجريبية ومشروعات الذكاء الاصطناعي وواجهات API قيد التطوير أو الاختبار.</p>
           <p class="muted" data-i18n="aboutNote">أعرض حالة كل مشروع كما هي، وأميّز بين المنتج المنشور والتجربة والنموذج الأولي والعمل الجاري.</p>
         </article>
         <aside class="content-panel reveal">
@@ -880,14 +881,14 @@
     const translations = {
       ar: {
         skip:"تجاوز إلى المحتوى",navHome:"الرئيسية",navAbout:"نبذة",navProjects:"المشاريع",navNews:"الأخبار",navSkills:"المهارات",navJourney:"المسار",navContact:"التواصل",
-        heroEyebrow:"الملف الرسمي • OFFICIAL PROFILE",heroName:"عيسى عبد المولى",heroRole:"مؤسس EBX وباني منصة EBRANO الاجتماعية",
+        heroEyebrow:"الملف الرسمي • OFFICIAL PROFILE",heroName:"عيسى عبد المولى",heroRole:"مؤسس EBX وباني منتجات رقمية ومنصات ذكاء اصطناعي",
         heroLead:"أبني منتجات رقمية ومنصات اجتماعية وحلول ذكاء اصطناعي، وأعمل على تطوير خدمات رقمية للأعمال المحلية ضمن منظومة EBX.",
         heroBio:"طالب نظم معلومات الأعمال (BIS) بالمعهد العالي للحاسب ونظم المعلومات برأس البر، محافظة دمياط، مصر. يتدرب في مركز Creativa، وتقدم لهاكاثون.",
         ctaProjects:"استكشف المشاريع ↙",ctaContact:"تواصل معي",photoPlaceholder:"عيسى عبد المولى",
         stat1:"شركات AI محلية",stat2:"موظفًا ذكيًا",stat3:"أداة API مباشرة مختبرة",stat4:"أداة في الكتالوج بعد التنظيف",
         aboutEyebrow:"من أنا",aboutTitle:"نبذة مهنية",aboutDesc:"تعريف موجز بالخلفية الحالية والعمل على المنتجات الرقمية.",
         aboutCardTitle:"بناء منتجات رقمية ضمن EBX",
-        aboutText:"مؤسس EBX وباني منصة EBRANO الاجتماعية. تشمل المشاريع المنشورة EBX DIGITAL وEBRANO وEBRANO Next، إلى جانب نسخة EBX FAHM التجريبية ومشروعات الذكاء الاصطناعي وواجهات API قيد التطوير أو الاختبار.",
+        aboutText:"مؤسس EBX وباني منتجات رقمية ومنصات ذكاء اصطناعي. تشمل المشاريع المنشورة EBX DIGITAL وEBRANO وEBRANO Next، إلى جانب نسخة EBX FAHM التجريبية ومشروعات الذكاء الاصطناعي وواجهات API قيد التطوير أو الاختبار.",
         aboutNote:"أعرض حالة كل مشروع كما هي، وأميّز بين المنتج المنشور والتجربة والنموذج الأولي والعمل الجاري.",
         backgroundTitle:"الخلفية الحالية",educationLabel:"الدراسة",educationValue:"نظم معلومات الأعمال (BIS)",instituteLabel:"المؤسسة التعليمية",instituteValue:"المعهد العالي للحاسب ونظم المعلومات برأس البر",
         locationLabel:"الموقع",locationValue:"دمياط، مصر",trainingLabel:"التدريب",trainingValue:"مركز Creativa",activityLabel:"نشاط إضافي",activityValue:"التقدم لهاكاثون",
@@ -930,14 +931,14 @@
       },
       en: {
         skip:"Skip to content",navHome:"Home",navAbout:"About",navProjects:"Projects",navNews:"News",navSkills:"Skills",navJourney:"Journey",navContact:"Contact",
-        heroEyebrow:"OFFICIAL PROFILE",heroName:"Eissa Abdalmwla",heroRole:"Founder of EBX and builder of the EBRANO social platform",
+        heroEyebrow:"OFFICIAL PROFILE",heroName:"Eissa Abdalmwla",heroRole:"Founder of EBX and builder of digital products and AI platforms",
         heroLead:"I build digital products, social platforms and AI solutions, and work on digital services for local businesses within the EBX ecosystem.",
         heroBio:"Business Information Systems (BIS) student at the Higher Institute for Computer & Information Systems in Ras El Bar, Damietta, Egypt. Training at Creativa and a hackathon applicant.",
         ctaProjects:"Explore projects ↙",ctaContact:"Contact me",photoPlaceholder:"Eissa Abdalmwla",
         stat1:"Local AI companies",stat2:"AI employees",stat3:"Tested direct API tools",stat4:"Cleaned catalog listings",
         aboutEyebrow:"Who I am",aboutTitle:"Professional overview",aboutDesc:"A concise overview of the current background and digital product work.",
         aboutCardTitle:"Building digital products within EBX",
-        aboutText:"Founder of EBX and builder of the EBRANO social platform. Published projects include EBX DIGITAL, EBRANO and EBRANO Next, alongside the published EBX FAHM trial and AI/API projects under development or testing.",
+        aboutText:"Founder of EBX and builder of digital products and AI platforms. Published projects include EBX DIGITAL, EBRANO and EBRANO Next, alongside the published EBX FAHM trial and AI/API projects under development or testing.",
         aboutNote:"Project statuses are presented as they are: live products, trials, prototypes or work in progress.",
         backgroundTitle:"Current background",educationLabel:"Study",educationValue:"Business Information Systems (BIS)",instituteLabel:"Institution",instituteValue:"Higher Institute for Computer & Information Systems, Ras El Bar",
         locationLabel:"Location",locationValue:"Damietta, Egypt",trainingLabel:"Training",trainingValue:"Creativa Center",activityLabel:"Additional activity",activityValue:"Hackathon applicant",
@@ -1006,11 +1007,11 @@
       $("#primaryNav").setAttribute("aria-label", currentLang === "ar" ? "التنقل الرئيسي" : "Primary navigation");
 
       document.title = currentLang === "ar"
-        ? "عيسى عبد المولى | مؤسس EBX وباني EBRANO"
-        : "Eissa Abdalmwla | Founder of EBX & Builder of EBRANO";
+        ? "عيسى عبد المولى | مؤسس EBX وباني منتجات رقمية"
+        : "Eissa Abdalmwla | Founder of EBX & Builder of Digital Products";
       $('meta[name="description"]').content = currentLang === "ar"
-        ? "الموقع الرسمي لعيسى عبد المولى: مؤسس EBX وباني EBRANO، ومشاريعه في المنتجات الرقمية والذكاء الاصطناعي ومنصات API."
-        : "Official profile of Eissa Abdalmwla, founder of EBX and builder of EBRANO, featuring digital products, AI projects and API platforms.";
+        ? "الموقع الرسمي لعيسى عبد المولى: مؤسس EBX وباني منتجات رقمية، ومشاريعه في المنتجات الرقمية والذكاء الاصطناعي ومنصات API."
+        : "Official profile of Eissa Abdalmwla, founder of EBX and builder of digital products, featuring digital products, AI projects and API platforms.";
       $('meta[property="og:locale"]').content = currentLang === "ar" ? "ar_EG" : "en_US";
 
       if (updateUrl) {
