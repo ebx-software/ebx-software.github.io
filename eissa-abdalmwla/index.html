@@ -515,6 +515,15 @@
       .back-top{bottom:76px;inset-inline-end:17px;width:42px;height:42px}
       body{padding-bottom:72px}
     }
+
+    .robot-logo{background:radial-gradient(circle at 35% 20%,rgba(85,215,255,.22),transparent 55%),linear-gradient(145deg,#16233c,#080e1b);border:1px solid rgba(214,181,109,.55)}
+    .robot-logo svg{width:38px;height:38px;animation:robotFloat 3.2s ease-in-out infinite}
+    .robot-eye{transform-origin:center;animation:robotBlink 4.4s infinite}
+    .robot-dot{animation:robotPulse 1.8s ease-in-out infinite}
+    @keyframes robotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+    @keyframes robotBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+    @keyframes robotPulse{0%,100%{opacity:.55}50%{opacity:1}}
+    @media (max-width:639px){.robot-logo svg{width:32px;height:32px}}
 </style>
 </head>
 
@@ -525,7 +534,7 @@
   <header class="site-header glass container">
     <div class="header-inner">
       <a class="brand" href="#home" aria-label="EBX — الصفحة الرئيسية">
-        <span class="ai-char" aria-hidden="true"><span class="ai-head"><i class="ai-eye l"></i><i class="ai-eye r"></i><i class="ai-suit"></i></span></span>
+        <span class="ai-char robot-logo" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d99b"/><stop offset=".55" stop-color="#c6a45d"/><stop offset="1" stop-color="#8a6d35"/></linearGradient></defs><line x1="24" y1="5" x2="24" y2="11" stroke="url(#rg)" stroke-width="2.5" stroke-linecap="round"/><circle class="robot-dot" cx="24" cy="4.5" r="2.6" fill="#55d7ff"/><rect x="10" y="11" width="28" height="24" rx="9" fill="#0d1627" stroke="url(#rg)" stroke-width="2"/><rect x="14" y="16" width="20" height="13" rx="6" fill="#111c30"/><circle class="robot-eye" cx="19.5" cy="22.5" r="2.4" fill="#55d7ff"/><circle class="robot-eye" cx="28.5" cy="22.5" r="2.4" fill="#55d7ff"/><path d="M19 31.5q5 3 10 0" fill="none" stroke="#f2d99b" stroke-width="2" stroke-linecap="round"/><rect x="6" y="20" width="4" height="9" rx="2" fill="url(#rg)"/><rect x="38" y="20" width="4" height="9" rx="2" fill="url(#rg)"/><path d="M17 39h14l3 6H14z" fill="url(#rg)"/></svg></span>
         <span class="brand-name">EBX <span aria-hidden="true">•</span> EBRANO</span>
       </a>
 
