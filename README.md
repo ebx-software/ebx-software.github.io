@@ -1,5 +1,7 @@
 # EBX DIGITAL
 
+Founder: [عيسى عبدالمولى | Eissa Abdalmwla](https://ebx-software.github.io/eissa-abdalmwla/)
+
 منتج حقيقي مجاني: واجهة GitHub Pages + Supabase Postgres + Supabase Edge Function للذكاء الاصطناعي.
 
 ## البيانات
