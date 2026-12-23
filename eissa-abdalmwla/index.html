@@ -747,36 +747,45 @@
 <!-- CERTIFICATES -->
     <section class="section container" id="certificates" aria-labelledby="certificatesTitle">
       <style>
-.cert-glass{position:relative;overflow:hidden;border-radius:26px;padding:clamp(18px,3vw,34px);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%,rgba(214,181,109,.10));border:1px solid rgba(214,181,109,.45);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
-.cert-glass::after{content:"";position:absolute;inset:-40% -70%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.20) 50%,transparent 58%);transform:translateX(-60%);animation:certShine 6s ease-in-out infinite;pointer-events:none}
+.cert-glass{position:relative;overflow:hidden;border-radius:28px;padding:clamp(20px,3.4vw,38px);background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 45%,rgba(214,181,109,.12));border:1px solid rgba(214,181,109,.5);box-shadow:0 30px 70px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.4);backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%)}
+.cert-glass::after{content:"";position:absolute;inset:-40% -70%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-60%);animation:certShine 6s ease-in-out infinite;pointer-events:none}
 @keyframes certShine{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
 @media (prefers-reduced-motion:reduce){.cert-glass::after{animation:none}}
-.cert-frame{position:relative;border-radius:18px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 40px rgba(0,0,0,.30)}
-.cert-frame img{width:100%;height:auto;display:block;border-radius:12px}
-.cert-logos{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-.cert-logos span{background:#fff;border-radius:12px;padding:6px 10px;display:inline-flex;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.cert-logos img{height:34px;width:auto;display:block}
-.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;align-items:center;position:relative;z-index:1}
+.cert-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,34px);align-items:center;position:relative;z-index:1}
+@media(max-width:820px){.cert-grid{grid-template-columns:1fr}}
+.cert-frame{position:relative;display:block;border-radius:20px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 20px 46px rgba(0,0,0,.34)}
+.cert-frame img{width:100%;height:auto;display:block;border-radius:13px}
+.cert-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.cert-info h3{margin:0 0 10px;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.35}
+.cert-info p{margin:0 0 14px;line-height:1.9;opacity:.92}
+.cert-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cert-chips span{padding:6px 13px;border-radius:999px;font-size:.86rem;background:rgba(255,255,255,.1);border:1px solid rgba(214,181,109,.45);backdrop-filter:blur(10px)}
+.cert-auth{position:relative;z-index:1;margin-top:clamp(22px,3vw,32px);padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.cert-auth>span{display:block;text-align:center;font-size:.85rem;letter-spacing:.14em;opacity:.75;margin-bottom:16px}
+.cert-auth-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:980px){.cert-auth-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.cert-auth-grid{grid-template-columns:repeat(2,1fr)}}
+.cert-auth-card{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;padding:16px 10px 14px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 28px rgba(0,0,0,.22);backdrop-filter:blur(14px) saturate(150%);transition:transform .25s ease,border-color .25s ease}
+.cert-auth-card:hover{transform:translateY(-3px);border-color:rgba(214,181,109,.65)}
+.cert-auth-card .plate{background:#fff;border-radius:12px;padding:7px 10px;display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.cert-auth-card img{height:38px;max-width:100%;width:auto;object-fit:contain;display:block}
+.cert-auth-card b{font-size:.92rem;line-height:1.4}
+.cert-auth-card small{font-size:.78rem;opacity:.72;line-height:1.5}
 </style>
-      <div class="section-head reveal">
-        <span class="eyebrow">إنجازات موثقة</span>
-        <h2 id="certificatesTitle">الشهادات</h2>
-        <p class="section-desc">شهادات حصل عليها عيسى عبد المولى من جهات تدريبية معتمدة، بصورتها الأصلية وجهات إصدارها.</p>
-      </div>
+      <div class="section-head reveal"><span class="eyebrow">إنجازات موثقة</span><h2 id="certificatesTitle">الشهادات</h2><p class="section-desc">شهادات رسمية بصورتها الأصلية وجهات إصدارها.</p></div>
       <article class="cert-glass reveal">
         <div class="cert-grid">
           <a class="cert-frame" href="https://eissa.pages.dev/certificate-freelancing-fundamentals.jpg" target="_blank" rel="noopener noreferrer" aria-label="فتح صورة الشهادة بالحجم الكامل">
             <img src="https://eissa.pages.dev/certificate-freelancing-fundamentals.jpg" alt="شهادة حضور Freelancing Fundamentals من Creativa دمياط باسم Eissa Abdel Mawla Saleh" loading="lazy">
           </a>
-          <div>
-            <div class="news-meta"><span class="status status-live">شهادة حضور</span><time class="news-date" datetime="2026-11-28">28 نوفمبر 2026</time></div>
+          <div class="cert-info">
+            <div class="cert-meta"><span class="status status-live">شهادة حضور</span><time class="news-date" datetime="2026-11-28">28 نوفمبر 2026</time></div>
             <h3>Freelancing Fundamentals — أساسيات العمل الحر</h3>
-            <p>شهادة حضور (Certificate of Attendance) تقديرًا للمشاركة الفعالة في تدريب «أساسيات العمل الحر» (Freelancing Fundamentals) بمركز إبداع مصر الرقمية «كرياتيفا دمياط» في رأس البر، وحصل عليها عيسى عبد المولى صالح بتاريخ 28 نوفمبر 2026، ووقّعها المهندس محمود بدر، مدير البرامج والتشغيل بشركة ميثاق.</p>
-          <p><strong>إيه التدريب ده وفايدته؟</strong> تدريب تأهيلي لبدء العمل الحر الرقمي: بناء الحضور المهني والملف الشخصي على منصات العمل الحر، التسويق للمهارات، إيجاد الفرص والمشروعات، التسعير والتعامل مع العملاء وإدارة المشروع حتى التسليم — وهي محاور «أساسيات العمل الحر» في برامج التأهيل للعمل الحر التابعة لمنظومة ITIDA. فايدة الشهادة العملية إنها توثيق رسمي لمشاركة فعالة في تدريب حكومي معتمد، يقوّي الملف المهني أمام العملاء وجهات التدريب والتشبيك، من غير ما تكون وعدًا بدخل أو اعتمادًا مهنيًا مستقلًا.</p>
-          <p><strong>الجهات:</strong> مركز كرياتيفا دمياط تابع لوزارة الاتصالات وتكنولوجيا المعلومات وهيئة تنمية صناعة تكنولوجيا المعلومات (ITIDA) ومركز الإبداع التكنولوجي وريادة الأعمال (TIEC)، وشركة ميثاق المتقدمة لريادة الأعمال والموارد هي المشغّل الرسمي لبرامج المركز.</p>
-            <div class="cert-logos"><span><img src="https://eissa.pages.dev/logo-itida-tiec.png" alt="ITIDA وTIEC" loading="lazy"></span><span><img src="https://eissa.pages.dev/logo-creativa.png" alt="CREATIVA مراكز إبداع مصر الرقمية" loading="lazy"></span><span><img src="https://eissa.pages.dev/logo-mcit.png" alt="وزارة الاتصالات وتكنولوجيا المعلومات" loading="lazy"></span><span><img src="https://eissa.pages.dev/logo-damietta.png" alt="Damietta Ras El Bar" loading="lazy"></span><span><img src="https://eissa.pages.dev/logo-methaq.png" alt="METHAQ ميثاق" loading="lazy"></span></div>
+            <p>شهادة حضور لمشاركة فعالة في تدريب أساسيات العمل الحر بمركز <strong>كرياتيفا دمياط</strong> في رأس البر، بتوقيع محمود بدر، مدير البرامج والتشغيل بشركة ميثاق.</p><p>توثيق رسمي لتدريب حكومي معتمد يقوّي الملف المهني أمام العملاء وجهات التدريب.</p>
+            <div class="cert-chips"><span>الحضور المهني</span><span>التسعير والعملاء</span><span>إدارة المشروع حتى التسليم</span></div>
           </div>
         </div>
+        <div class="cert-auth"><span>جهات الإصدار والإشراف</span><div class="cert-auth-grid"><div class="cert-auth-card"><span class="plate"><img src="https://eissa.pages.dev/logo-mcit.png" alt="وزارة الاتصالات وتكنولوجيا المعلومات" loading="lazy"></span><b>وزارة الاتصالات وتكنولوجيا المعلومات</b><small>الإشراف الحكومي</small></div><div class="cert-auth-card"><span class="plate"><img src="https://eissa.pages.dev/logo-itida-tiec.png" alt="ITIDA وTIEC" loading="lazy"></span><b>ITIDA · TIEC</b><small>هيئة تنمية الصناعة ومركز الإبداع</small></div><div class="cert-auth-card"><span class="plate"><img src="https://eissa.pages.dev/logo-creativa.png" alt="CREATIVA مراكز إبداع مصر الرقمية" loading="lazy"></span><b>CREATIVA دمياط</b><small>مركز التدريب — رأس البر</small></div><div class="cert-auth-card"><span class="plate"><img src="https://eissa.pages.dev/logo-methaq.png" alt="METHAQ ميثاق" loading="lazy"></span><b>METHAQ ميثاق</b><small>مشغّل برامج المركز</small></div><div class="cert-auth-card"><span class="plate"><img src="https://eissa.pages.dev/logo-damietta.png" alt="Damietta Ras El Bar" loading="lazy"></span><b>Damietta · Ras El Bar</b><small>مكان الانعقاد</small></div></div></div>
       </article>
     </section>
 
