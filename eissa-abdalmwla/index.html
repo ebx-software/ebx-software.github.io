@@ -1590,7 +1590,7 @@ if(!rm&&document.startViewTransition){document.startViewTransition(apply)}else{a
 /* ebx-fx-v2: pause continuous frame animation off-screen or when tab hidden */
 (function(){var hero=document.querySelector(".hero-panel");if(!hero)return;var vis=true,onscreen=true;function upd(){document.documentElement.classList.toggle("ebx-fx-off",!(vis&&onscreen))}if("IntersectionObserver" in window){new IntersectionObserver(function(es){onscreen=es[0].isIntersecting;upd()},{rootMargin:"80px"}).observe(hero)}document.addEventListener("visibilitychange",function(){vis=!document.hidden;upd()});upd()})();
 </script>
-<style id="ebx-fx-v3">
+<style id="ebx-fx-v3" data-v="3.1">
 .reveal{transition-delay:var(--ebx-d,0ms)}
 .project-shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;margin:0 0 14px;border:1px solid rgba(255,255,255,.14)}
 .ebx-avail{display:inline-flex;align-items:center;gap:7px;margin-inline-start:10px;padding:4px 11px;border-radius:999px;font-size:.78rem;font-weight:700;color:#7ee2a8;border:1px solid rgba(126,226,168,.45);background:rgba(46,160,90,.12);vertical-align:middle}
