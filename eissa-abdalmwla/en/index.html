@@ -824,5 +824,39 @@ if(!rm&&matchMedia("(hover:hover) and (pointer:fine)").matches){
   });
 }
 })();
+</script><style id="ebx-fx-v4">
+/* FlickeringGrid (Magic UI, from Eissa's code): squareSize 4, gridGap 6, color #60A5FA -> EBX blue, maxOpacity .5 calmed, flickerChance .1, radial mask 450px */
+.hero-panel{position:relative}
+.ebx-flicker{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;border-radius:inherit;opacity:.55;-webkit-mask-image:radial-gradient(450px circle at center,white,transparent);mask-image:radial-gradient(450px circle at center,white,transparent)}
+.hero-grid{position:relative;z-index:1}
+html[data-theme="light"] .ebx-flicker{opacity:.35}
+@media (max-width:860px){.ebx-flicker{opacity:.4;-webkit-mask-image:radial-gradient(300px circle at center,white,transparent);mask-image:radial-gradient(300px circle at center,white,transparent)}}
+.profile-placeholder{aspect-ratio:1/1!important;height:auto!important;border-radius:50%!important;align-self:center;justify-self:center;flex:none;overflow:visible}
+.profile-placeholder img{width:100%!important;height:100%!important;aspect-ratio:1/1;object-fit:cover;border-radius:50%!important;display:block}
+.profile-placeholder::before{border-radius:50%}
+</style>
+<script id="ebx-fx-v4-js">
+(function(){var hero=document.querySelector(".hero-panel");if(!hero)return;
+var cv=document.createElement("canvas");cv.className="ebx-flicker";cv.setAttribute("aria-hidden","true");hero.insertBefore(cv,hero.firstChild);
+var ctx=cv.getContext("2d");if(!ctx)return;
+var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var SQ=4,GAP=6,STEP=SQ+GAP,MAXOP=.5,CHANCE=.1,COLOR="96,165,250";
+var cols=0,rows=0,alpha=null,mobile=false,running=false,onscreen=true,visible=!document.hidden,timer=0;
+function build(){var r=hero.getBoundingClientRect();mobile=r.width<700;STEP=mobile?14:10;
+cv.width=Math.max(1,Math.round(r.width));cv.height=Math.max(1,Math.round(r.height));
+cols=Math.ceil(cv.width/STEP);rows=Math.ceil(cv.height/STEP);alpha=new Float32Array(cols*rows);
+for(var i=0;i<alpha.length;i++)alpha[i]=Math.random()*MAXOP;draw()}
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle="rgb("+COLOR+")";
+for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){var a=alpha[y*cols+x];if(a<.02)continue;
+ctx.globalAlpha=a;ctx.fillRect(x*STEP,y*STEP,SQ,SQ)}ctx.globalAlpha=1}
+function tick(){var n=Math.max(1,Math.floor(alpha.length*CHANCE));
+for(var i=0;i<n;i++){var j=(Math.random()*alpha.length)|0;alpha[j]=Math.random()*MAXOP}draw()}
+function upd(){var should=onscreen&&visible&&!rm;
+if(should&&!running){running=true;timer=setInterval(tick,mobile?220:110)}
+else if(!should&&running){running=false;clearInterval(timer)}}
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){onscreen=es[0].isIntersecting;upd()}).observe(hero);
+document.addEventListener("visibilitychange",function(){visible=!document.hidden;upd()});
+var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(build,200)},{passive:true});
+build();upd()})();
 </script></body>
 </html>
