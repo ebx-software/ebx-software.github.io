@@ -860,5 +860,66 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(es){onscre
 document.addEventListener("visibilitychange",function(){visible=!document.hidden;upd()});
 var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(build,200)},{passive:true});
 build();upd()})();
+</script><style id="ebx-fx-v5">
+/* Topography (Eissa's settings): color #4f7cff, lineCount 60, lineWidth 1.2, elevation 1, foreground .2, tilt 32, speed .25, forward, glow .6, depthOfField .4, fog .35, hover lift, click pulse — lightweight canvas rebuild, footer only */
+.site-footer{position:relative;overflow:hidden;isolation:isolate}
+.site-footer>*{position:relative;z-index:1}
+.ebx-topo{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85;-webkit-mask-image:linear-gradient(to bottom,transparent,white 22%,white);mask-image:linear-gradient(to bottom,transparent,white 22%,white)}
+html[data-theme="light"] .ebx-topo{opacity:.45}
+@media (max-width:860px){.ebx-topo{opacity:.65}}
+</style>
+<script id="ebx-fx-v5-js">
+(function(){var foot=document.querySelector(".site-footer");if(!foot)return;
+var cv=document.createElement("canvas");cv.className="ebx-topo";cv.setAttribute("aria-hidden","true");
+foot.insertBefore(cv,foot.firstChild);
+var ctx=cv.getContext("2d");if(!ctx)return;
+var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var W=0,H=0,mobile=false,running=false,onscreen=false,visible=!document.hidden,raf=0,last=0,t0=performance.now();
+var px=-1e4,py=-1e4,lift=0,pulses=[];
+function build(){var r=foot.getBoundingClientRect();mobile=r.width<700;
+W=Math.max(1,Math.round(r.width));H=Math.max(1,Math.round(r.height));
+var dpr=Math.min(window.devicePixelRatio||1,mobile?1:1.5);
+cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw(0)}
+function draw(now){var t=((now-t0)/1000)*0.25; /* speed .25, forward */
+ctx.clearRect(0,0,W,H);
+var lines=mobile?34:60,step=mobile?18:14; /* lineCount 60, fewer on mobile */
+for(var i=0;i<lines;i++){var f=i/(lines-1);
+var baseY=-H*0.25+f*H*1.5; /* spread beyond edges so tilt still covers */
+var fog=0.35*(1-f),depth=0.4*Math.abs(f-0.55);
+var alpha=Math.max(0.03,(0.10+0.20*f)*(1-fog)*(1-depth*0.5)); /* foreground .2, fog .35, depthOfField .4 */
+ctx.beginPath();
+for(var x=-step;x<=W+step;x+=step){var u=x/W;
+var y=baseY+(u-0.5)*32*0.9 /* tilt 32 */
++Math.sin(u*5.2+i*0.55+t*2.2)*7 /* elevation 1 */
++Math.sin(u*11.7-i*0.32+t*1.4)*3.2
++Math.cos(u*2.6+i*0.18-t)*5;
+if(lift>0.01){var dx=x-px,dy=y-py,d2=dx*dx+dy*dy;
+y-=lift*16*Math.exp(-d2/9000)} /* hover lift */
+for(var p=0;p<pulses.length;p++){var pu=pulses[p],age=(now-pu.t)/900;
+if(age<1){var pd=Math.hypot(x-pu.x,y-pu.y),front=age*340;
+y-=Math.exp(-Math.pow(pd-front,2)/1800)*(1-age)*10}} /* click pulse */
+if(x===-step)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
+if(i%6===0){ctx.strokeStyle="rgba(79,124,255,"+(alpha*0.35*0.6).toFixed(3)+")"; /* glow .6 */
+ctx.lineWidth=3.4;ctx.stroke()}
+ctx.strokeStyle="rgba(79,124,255,"+alpha.toFixed(3)+")"; /* color #4f7cff */
+ctx.lineWidth=1.2;ctx.stroke()} /* lineWidth 1.2 */
+pulses=pulses.filter(function(pu){return now-pu.t<900})}
+function loop(now){if(!running)return;
+if(now-last>=(mobile?50:33)){last=now;lift+=( (px>-9e3?1:0)-lift)*0.08;draw(now)}
+raf=requestAnimationFrame(loop)}
+function upd(){var should=onscreen&&visible&&!rm;
+if(should&&!running){running=true;last=0;raf=requestAnimationFrame(loop)}
+else if(!should&&running){running=false;cancelAnimationFrame(raf);draw(performance.now())}}
+foot.addEventListener("pointermove",function(e){var r=foot.getBoundingClientRect();
+px=e.clientX-r.left;py=e.clientY-r.top},{passive:true});
+foot.addEventListener("pointerleave",function(){px=-1e4;py=-1e4},{passive:true});
+foot.addEventListener("pointerdown",function(e){var r=foot.getBoundingClientRect();
+pulses.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});
+if(rm)draw(performance.now())},{passive:true});
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){
+onscreen=es[0].isIntersecting;upd()}).observe(foot);else onscreen=true;
+document.addEventListener("visibilitychange",function(){visible=!document.hidden;upd()});
+var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(build,200)},{passive:true});
+build();upd()})();
 </script></body>
 </html>
